@@ -30,6 +30,9 @@ module.exports = async (req, res) => {
         throw new Error("FIREBASE_SERVICE_ACCOUNT environment variable is not defined");
       }
       const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+      if (serviceAccount.private_key) {
+        serviceAccount.private_key = serviceAccount.private_key.replace(/\\n/g, '\n');
+      }
       admin.initializeApp({
         credential: admin.credential.cert(serviceAccount)
       });
