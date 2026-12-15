@@ -22,9 +22,17 @@
             animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
+
         @keyframes scaleIn {
-            from { transform: scale(0); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
         }
 
         .confetti {
@@ -43,8 +51,11 @@
         <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
             <div style="display: flex; align-items: center; gap: 0.75rem;">
                 <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 0.75rem;">
-                    <img src="https://workcosmo.in/src/images/wc_logo.png" alt="Work Cosmo Logo" style="width: 32px; height: 32px; border-radius: 8px; object-fit: contain;">
-                    <span style="font-family: var(--font-heading); font-weight: 800; font-size: 1.25rem; letter-spacing: -1px; color: var(--text-primary);">Work Cosmo<span style="color: var(--primary);">.</span></span>
+                    <img src="https://workcosmo.in/src/images/wc_logo.png" alt="Work Cosmo Logo"
+                        style="width: 32px; height: 32px; border-radius: 8px; object-fit: contain;">
+                    <span
+                        style="font-family: var(--font-heading); font-weight: 800; font-size: 1.25rem; letter-spacing: -1px; color: var(--text-primary);">Work
+                        Cosmo<span style="color: var(--primary);">.</span></span>
                 </a>
             </div>
         </div>
@@ -56,18 +67,22 @@
                 <i class="fas fa-check"></i>
             </div>
             <h1 class="text-gradient reveal active" style="margin-bottom: 1.5rem;">Welcome to the Ecosystem.</h1>
-            <p class="reveal active" style="font-size: 1.25rem; max-width: 600px; margin: 0 auto 3rem; color: var(--text-secondary);">
-                Your payment has been successfully processed. You now have full access to the high-performance tools in the Work Cosmo Recruitment Suite.
+            <p class="reveal active"
+                style="font-size: 1.25rem; max-width: 600px; margin: 0 auto 3rem; color: var(--text-secondary);">
+                Your payment has been successfully processed. You now have full access to the high-performance tools in
+                the Work Cosmo Recruitment Suite.
             </p>
-            
+
             <div class="reveal active" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
                 <a href="index.html" class="btn btn-primary" style="padding: 1.25rem 3rem;">Go to Dashboard</a>
                 <a href="contact.html" class="btn btn-outline" style="padding: 1.25rem 3rem;">Contact Support</a>
             </div>
 
-            <div style="margin-top: 4rem; padding: 2rem; background: var(--bg-subtle); border-radius: 24px; display: inline-block; border: 1px solid var(--border);">
+            <div
+                style="margin-top: 4rem; padding: 2rem; background: var(--bg-subtle); border-radius: 24px; display: inline-block; border: 1px solid var(--border);">
                 <p style="font-size: 0.9rem; color: var(--text-muted);">
-                    <span id="order-id-label">Order ID: </span><span id="order-id" style="font-weight: 700; color: var(--text-primary);">...</span>
+                    <span id="order-id-label">Order ID: </span><span id="order-id"
+                        style="font-weight: 700; color: var(--text-primary);">...</span>
                 </p>
             </div>
         </div>
@@ -78,7 +93,7 @@
         const urlParams = new URLSearchParams(window.location.search);
         const orderId = urlParams.get('order_id');
         const subId = urlParams.get('subscription_id');
-        
+
         if (orderId) {
             document.getElementById('order-id-label').innerText = 'Order ID: ';
             document.getElementById('order-id').innerText = orderId;
