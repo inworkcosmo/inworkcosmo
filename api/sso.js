@@ -48,16 +48,23 @@ module.exports = async (req, res) => {
     const decodedToken = await admin.auth().verifyIdToken(idToken);
     const uid = decodedToken.uid;
     
-    // Fetch user document from Firestore to inject claims
+    // Fetch user & company documents from Firestore to verify active status
     const userDoc = await admin.firestore().collection('users').doc(uid).get();
-    let claims = {};
-    if (userDoc.exists) {
-      const userData = userDoc.data();
-      claims = {
-        role: userData.role || 'Employee',
-        companyId: userData.companyId || ''
-      };
+    if (!userDoc.exists || userDoc.data().status !== 'active') {
+      return res.status(403).json({ error: 'User account is inactive or not provisioned.' });
     }
+    const userData = userDoc.data();
+    if (userData.companyId) {
+      const compDoc = await admin.firestore().collection('companies').doc(userData.companyId).get();
+      if (!compDoc.exists || compDoc.data().status !== 'active') {
+        return res.status(403).json({ error: 'Workspace is inactive.' });
+      }
+    }
+
+    const claims = {
+      role: userData.role || 'Employee',
+      companyId: userData.companyId || ''
+    };
     
     const customToken = await admin.auth().createCustomToken(uid, claims);
     return res.status(200).json({ customToken });

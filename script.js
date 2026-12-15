@@ -104,24 +104,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Tab Content Data
 const suiteData = {
-    recruit: {
-        title: "Recruit Dashboard",
-        desc: "The mission control for your hiring team. Manage thousands of applications, automate communications, and generate deep-dive performance reports instantly.",
-        features: ["Automated Pipeline Management", "Built-in Offer Letter Engine", "Advanced Export & Analytics"],
+    hire: {
+        title: "Workcosmo Hire",
+        desc: "Full-fledged recruitment ATS with embedded Daily.co video interviews, automated Resend .ics invites, mandatory 1–10 HOD scorecards, offer engine, and secure token profile sharing.",
+        features: [
+            "Embedded Daily.co Interviews & Auto .ics Invites",
+            "Mandatory 1–10 HOD Scorecard & HR Progression Lock",
+            "Built-in Offer Engine & Token-Gated Profile Share"
+        ],
         img: "/src/images/app_recruit.png"
     },
-    candidate: {
-        title: "Candidate Portal",
-        desc: "A premium, mobile-first experience that treats candidates like customers. Multi-step profiles, real-time tracking, and zero-friction applications.",
-        features: ["Native-Level Mobile UX", "Interactive Status Timeline", "One-Click Documentation"],
-        img: "/src/images/app_candidate.png"
-    },
-    share: {
-        title: "Share Portal",
-        desc: "Collaborative hiring made professional. Securely share read-only candidate snapshots with stakeholders. No more messy email attachments.",
-        features: ["Secure Token Links", "Inline Document Preview", "Feedback Collection Bridge"],
+    space: {
+        title: "Workcosmo Space",
+        desc: "Unified company identity, team chat, and the dedicated Manager / HOD Interview Portal where interviewers unlock embedded calls with Email + Passkey.",
+        features: [
+            "Single Sign-On Across Workcosmo Apps",
+            "Manager & HOD Email + Passkey Interview Room",
+            "Real-time Team Channels & Support Desk"
+        ],
         img: "/src/images/app_share.png"
     },
+    ai: {
+        title: "Workcosmo AI",
+        desc: "AI-powered resume parsing and interview question generation built directly into your recruiting workflow.",
+        features: [
+            "Instant PDF & DOCX Resume Parsing",
+            "Role-Specific AI Interview Questions",
+            "Metered via Transparent Usage Checkpoints"
+        ],
+        img: "/src/images/app_candidate.png"
+    }
 };
 
 function switchTab(tabKey) {

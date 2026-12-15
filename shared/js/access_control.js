@@ -12,8 +12,6 @@ import { isModuleEnabled } from "./module_registry.js";
 
 export const FEATURES = {
     recruitModule: "recruitModule",
-    coreModule: "coreModule",
-    performModule: "performModule",
     careerPortal: "careerPortal",
     shareProfile: "shareProfile",
     qrBridgeLogin: "qrBridgeLogin",
@@ -63,9 +61,7 @@ const RESERVED_HOSTS = new Set([
     "app",
     "candidate",
     "careers",
-    "core",
     "hire",
-    "perform",
     "share",
     "space",
     "workcosmo",
@@ -86,16 +82,12 @@ const APEX_HOSTS = new Set([
     "www.space.workcosmo.in",
     "hire.workcosmo.in",
     "www.hire.workcosmo.in",
-    "core.workcosmo.in",
-    "www.core.workcosmo.in",
-    "perform.workcosmo.in",
-    "www.perform.workcosmo.in",
     "ai.workcosmo.in",
     "www.ai.workcosmo.in"
 ]);
 
 const TENANT_QUERY_KEYS = ["companyId", "company", "cid", "clientId", "subdomain"];
-const PRODUCT_HOSTS = new Set(["hire", "core", "perform", "ai"]);
+const PRODUCT_HOSTS = new Set(["hire", "ai"]);
 const PATH_RESERVED_SEGMENTS = new Set([
     "",
     "app",

@@ -10,6 +10,16 @@
       ],
       "destination": "https://space.workcosmo.in",
       "permanent": false
+    },
+    {
+      "source": "/products",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/products/index.html",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "rewrites": [
