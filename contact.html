@@ -2,177 +2,154 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us | Work Cosmo Recruitment Suite</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Firebase SDK (v8 Compat) -->
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Custom Onboarding | Work Cosmo</title>
+  <meta name="description" content="Request a custom-built Work Cosmo workspace tailored to your recruiting, embedded interviewing, and AI needs." />
+  <link rel="icon" type="image/png" href="https://workcosmo.in/src/images/wc_logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 </head>
 
-
 <body>
-    <!-- Navigation -->
-    <header class="nav-bar">
-        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-            <div style="display: flex; align-items: center; gap: 0.75rem;">
-                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 0.75rem;">
-                    <img src="https://workcosmo.in/src/images/wc_logo.png" alt="Work Cosmo Logo"
-                        style="width: 32px; height: 32px; border-radius: 8px; object-fit: contain;">
-                    <span
-                        style="font-family: var(--font-heading); font-weight: 800; font-size: 1.25rem; letter-spacing: -1px; color: var(--text-primary);">Work
-                        Cosmo<span style="color: var(--primary);">.</span></span>
-                </a>
-            </div>
-            <div style="display: flex; gap: 2.5rem; align-items: center;">
-                <a href="index.html#suite"
-                    style="color: var(--text-secondary); text-decoration: none; font-weight: 500; font-size: 0.95rem;">The
-                    Suite</a>
-                <a href="index.html#pricing"
-                    style="color: var(--text-secondary); text-decoration: none; font-weight: 500; font-size: 0.95rem;">Pricing</a>
-                <a href="https://space.workcosmo.in" class="btn btn-primary"
-                    style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Enter Space</a>
-            </div>
+  <header class="nav-bar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-lockup">
+        <img src="https://workcosmo.in/src/images/wc_logo.png" alt="Work Cosmo Logo" />
+        <span class="brand-wordmark">Work Cosmo<span>.</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html#suite" class="nav-link">Ecosystem</a>
+        <a href="index.html#workflow" class="nav-link">Workflow</a>
+        <a href="index.html#custom-plans" class="nav-link">Custom Plans</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://space.workcosmo.in" class="btn btn-outline btn-sm nav-desktop-cta">Enter Space</a>
+        <a href="contact.html" class="btn btn-primary btn-sm nav-desktop-cta">Request Access</a>
+        <button id="nav-mobile-btn" type="button" class="nav-mobile-btn" aria-label="Toggle navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="subpage-hero">
+    <div class="container">
+      <span class="eyebrow-pill"><i class="fas fa-sliders"></i> Custom Built As You Go</span>
+      <h1 class="text-gradient" style="margin-top: 1.25rem; max-width: 15ch;">
+        Design Your Workspace.
+      </h1>
+      <p style="font-size: 1.12rem; margin-top: 1rem; max-width: 58ch;">
+        Share your hiring workflow and team scale. We provision your bespoke Work Cosmo environment with the exact modules and checkpoints you need.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-top: 24px;">
+    <div class="container">
+      <div class="bento-grid" style="align-items: start;">
+        <div class="col-5" style="display: grid; gap: 1.25rem;">
+          <div class="bento-card">
+            <div class="pillar-icon blue"><i class="fas fa-envelope"></i></div>
+            <h4>Email Our Team</h4>
+            <p style="font-size: 0.92rem; margin-top: 0.35rem;">sales.workcosmo.in@gmail.com</p>
+          </div>
+          <div class="bento-card">
+            <div class="pillar-icon violet"><i class="fas fa-location-dot"></i></div>
+            <h4>Headquarters</h4>
+            <p style="font-size: 0.92rem; margin-top: 0.35rem;">Remote First &bull; Noida, India</p>
+          </div>
+          <div class="bento-card">
+            <div class="pillar-icon emerald"><i class="fas fa-rocket"></i></div>
+            <h4>Guided Onboarding</h4>
+            <p style="font-size: 0.92rem; margin-top: 0.35rem;">Direct provisioning via Workcosmo Access—no rigid tiers or hidden lock-ins.</p>
+          </div>
         </div>
-    </header>
 
-    <section style="padding-top: 180px; padding-bottom: 80px;">
-        <div class="container">
-            <div class="grid-2">
-                <div class="reveal active">
-                    <h1 class="text-gradient" style="margin-bottom: 2rem;">Let's Talk Growth.</h1>
-                    <p style="font-size: 1.2rem; margin-bottom: 3rem;">Ready to transform your recruitment process? Our
-                        team is here to help you design a high-performance hiring ecosystem tailored to your needs.</p>
+        <div class="form-card col-7">
+          <h3 style="margin-bottom: 0.4rem;">Request Custom Access</h3>
+          <p style="font-size: 0.92rem; margin-bottom: 1.75rem;">Tell us what you want to streamline and we will reply with a tailored setup.</p>
 
-                    <div style="display: flex; flex-direction: column; gap: 2rem;">
-                        <div style="display: flex; gap: 1.5rem; align-items: center;">
-                            <div
-                                style="width: 48px; height: 48px; border-radius: 12px; background: var(--bg-subtle); display: flex; align-items: center; justify-content: center; color: var(--primary);">
-                                <i class="fas fa-envelope"></i>
-                            </div>
-                            <div>
-                                <h4 style="font-size: 1.1rem; margin-bottom: 0.25rem;">Email Us</h4>
-                                <p style="color: var(--text-secondary);">sales.workcosmo.in@gmail.com</p>
-                            </div>
-                        </div>
-                        <div style="display: flex; gap: 1.5rem; align-items: center;">
-                            <div
-                                style="width: 48px; height: 48px; border-radius: 12px; background: var(--bg-subtle); display: flex; align-items: center; justify-content: center; color: var(--primary);">
-                                <i class="fas fa-location-dot"></i>
-                            </div>
-                            <div>
-                                <h4 style="font-size: 1.1rem; margin-bottom: 0.25rem;">Office</h4>
-                                <p style="color: var(--text-secondary);">Remote First | HQ: Noida, India</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+          <form id="contact-form" style="display: grid; gap: 1.25rem;">
+            <div id="contact-form-banner" class="form-banner" role="status"></div>
 
-                <div class="reveal active">
-                    <div class="card" style="padding: 3rem;">
-                        <form id="contact-form" style="display: flex; flex-direction: column; gap: 1.5rem;">
-                            <div>
-                                <label
-                                    style="display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem;">Full
-                                    Name</label>
-                                <input type="text" name="name" required placeholder="John Doe"
-                                    style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-subtle); font-family: inherit;">
-                            </div>
-                            <div>
-                                <label
-                                    style="display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem;">Work
-                                    Email</label>
-                                <input type="email" name="email" required placeholder="john@company.com"
-                                    style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-subtle); font-family: inherit;">
-                            </div>
-                            <div>
-                                <label
-                                    style="display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem;">Company
-                                    Size</label>
-                                <select name="company_size"
-                                    style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-subtle); font-family: inherit;">
-                                    <option value="1-50">1-50 employees</option>
-                                    <option value="51-200">51-200 employees</option>
-                                    <option value="201-1000">201-1000 employees</option>
-                                    <option value="1000+">1000+ employees</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label
-                                    style="display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem;">How
-                                    can we help?</label>
-                                <textarea name="message" required rows="4"
-                                    placeholder="Tell us about your hiring goals..."
-                                    style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-subtle); font-family: inherit; resize: none;"></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Request</button>
-                        </form>
-                    </div>
-                </div>
+            <div>
+              <label for="contact-name" class="field-label">Full Name</label>
+              <input id="contact-name" type="text" name="name" required placeholder="John Doe" class="field-input" />
             </div>
+            <div>
+              <label for="contact-email" class="field-label">Work Email</label>
+              <input id="contact-email" type="email" name="email" required placeholder="john@company.com" class="field-input" />
+            </div>
+            <div>
+              <label for="contact-size" class="field-label">Company Size</label>
+              <select id="contact-size" name="company_size" class="field-input">
+                <option value="1-50">1–50 employees</option>
+                <option value="51-200">51–200 employees</option>
+                <option value="201-1000">201–1000 employees</option>
+                <option value="1000+">1000+ employees</option>
+              </select>
+            </div>
+            <div>
+              <label for="contact-message" class="field-label">Your Custom Requirements</label>
+              <textarea id="contact-message" name="message" required rows="4"
+                placeholder="Tell us about your hiring volume, HOD interview workflow, and AI needs..."
+                class="field-input" style="resize: vertical;"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Submit Custom Request <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer style="padding: 80px 0; border-top: 1px solid var(--border);">
-        <div class="container">
-            <div
-                style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
-                <div>
-                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-                        <img src="https://workcosmo.in/src/images/wc_logo.png" alt="Work Cosmo Logo"
-                            style="width: 24px; height: 24px; border-radius: 6px; object-fit: contain;">
-                        <span
-                            style="font-family: var(--font-heading); font-weight: 800; font-size: 1rem; letter-spacing: -1px; color: var(--text-primary);">Work
-                            Cosmo<span style="color: var(--primary);">.</span></span>
-                    </div>
-                    <p style="font-size: 0.85rem;">The future of recruitment, unified.</p>
-                </div>
-                <div style="display: flex; gap: 3rem; flex-wrap: wrap;">
-                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                        <span
-                            style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-primary);">Product</span>
-                        <a href="index.html#suite"
-                            style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none;">Features</a>
-                        <a href="index.html#pricing"
-                            style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none;">Pricing</a>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                        <span
-                            style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-primary);">Company</span>
-                        <a href="about.html"
-                            style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none;">About</a>
-                        <a href="contact.html"
-                            style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none;">Contact</a>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                        <span
-                            style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-primary);">Legal</span>
-                        <a href="terms.html"
-                            style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none;">Terms</a>
-                        <a href="privacy.html"
-                            style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none;">Privacy</a>
-                    </div>
-                </div>
-            </div>
-            <div
-                style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-                <p style="font-size: 0.8rem; color: var(--text-muted);">&copy; 2026 Work Cosmo Suite. Build for growth.
-                </p>
-                <div style="display: flex; gap: 1.5rem;">
-                    <a href="https://www.instagram.com/workcosmo/" target="_blank"
-                        style="color: var(--text-muted); font-size: 1rem;"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.linkedin.com/company/workcosmo/" target="_blank"
-                        style="color: var(--text-muted); font-size: 1rem;"><i class="fab fa-linkedin"></i></a>
-                </div>
-            </div>
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-lockup" style="margin-bottom: 0.85rem;">
+            <img src="https://workcosmo.in/src/images/wc_logo.png" alt="Work Cosmo Logo" />
+            <span class="brand-wordmark">Work Cosmo<span>.</span></span>
+          </a>
+          <p style="font-size: 0.9rem; max-width: 32ch;">The unified recruiting, embedded interviewing, and AI operating system—custom built as you go.</p>
         </div>
-    </footer>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <span class="footer-col-title">Platform</span>
+            <a href="index.html#suite">Ecosystem</a>
+            <a href="index.html#workflow">Workflow</a>
+            <a href="index.html#custom-plans">Custom Plans</a>
+          </div>
+          <div class="footer-col">
+            <span class="footer-col-title">Company</span>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="https://space.workcosmo.in">Enter Space</a>
+          </div>
+          <div class="footer-col">
+            <span class="footer-col-title">Legal</span>
+            <a href="terms.html">Terms</a>
+            <a href="privacy.html">Privacy</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="font-size: 0.82rem; color: var(--text-muted);">&copy; 2026 Work Cosmo Suite. Built for growth.</p>
+        <div style="display: flex; gap: 1.25rem;">
+          <a href="https://www.instagram.com/workcosmo/" target="_blank" style="color: var(--text-muted); font-size: 1.05rem;" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/company/workcosmo/" target="_blank" style="color: var(--text-muted); font-size: 1.05rem;" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 
 </html>

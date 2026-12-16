@@ -2,102 +2,113 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy | Work Cosmo Recruitment Suite</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | Work Cosmo</title>
+  <link rel="icon" type="image/png" href="https://workcosmo.in/src/images/wc_logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 
 <body>
-    <!-- Navigation -->
-    <header class="nav-bar">
-        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-            <div style="display: flex; align-items: center; gap: 0.75rem;">
-                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 0.75rem;">
-                    <img src="https://workcosmo.in/src/images/wc_logo.png" alt="Work Cosmo Logo" style="width: 32px; height: 32px; border-radius: 8px; object-fit: contain;">
-                    <span style="font-family: var(--font-heading); font-weight: 800; font-size: 1.25rem; letter-spacing: -1px; color: var(--text-primary);">Work Cosmo<span style="color: var(--primary);">.</span></span>
-                </a>
-            </div>
-            <div style="display: flex; gap: 2.5rem; align-items: center;">
-                <a href="index.html#suite" style="color: var(--text-secondary); text-decoration: none; font-weight: 500; font-size: 0.95rem;">The Suite</a>
-                <a href="index.html#pricing" style="color: var(--text-secondary); text-decoration: none; font-weight: 500; font-size: 0.95rem;">Pricing</a>
-                <a href="https://space.workcosmo.in" class="btn btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Enter Space</a>
-            </div>
+  <header class="nav-bar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-lockup">
+        <img src="https://workcosmo.in/src/images/wc_logo.png" alt="Work Cosmo Logo" />
+        <span class="brand-wordmark">Work Cosmo<span>.</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html#suite" class="nav-link">Ecosystem</a>
+        <a href="index.html#workflow" class="nav-link">Workflow</a>
+        <a href="index.html#custom-plans" class="nav-link">Custom Plans</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://space.workcosmo.in" class="btn btn-outline btn-sm nav-desktop-cta">Enter Space</a>
+        <a href="contact.html" class="btn btn-primary btn-sm nav-desktop-cta">Request Access</a>
+        <button id="nav-mobile-btn" type="button" class="nav-mobile-btn" aria-label="Toggle navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="subpage-hero">
+    <div class="container">
+      <span class="eyebrow-pill"><i class="fas fa-shield-halved"></i> Legal</span>
+      <h1 class="text-gradient" style="margin-top: 1.25rem;">Privacy Policy</h1>
+      <p style="margin-top: 0.75rem;">Last Updated: December 16, 2026</p>
+    </div>
+  </section>
+
+  <section style="padding-top: 16px;">
+    <div class="container">
+      <div class="legal-prose">
+        <h3>1. Information We Collect</h3>
+        <p>We collect information you provide directly when requesting onboarding, configuring a custom workspace, or contacting support—such as your name, work email, organization details, and team size.</p>
+        <p>Candidate, interview, and scorecard data uploaded to Workcosmo Hire remains strictly scoped to your tenant workspace and remains your organization's property.</p>
+
+        <h3>2. How We Use Information</h3>
+        <ul>
+          <li>Provision, maintain, and secure your Workcosmo Space, Hire, and AI workspaces.</li>
+          <li>Deliver automated interview scheduling emails, calendar invites, and HOD passkey notifications.</li>
+          <li>Provide technical support and respond to custom workspace inquiries.</li>
+        </ul>
+
+        <h3>3. Tenant Isolation &amp; Security</h3>
+        <p>Work Cosmo enforces authenticated Firestore tenant isolation, cryptographic token validation for shared candidate profiles, and SHA-256 passkey verification for HOD interview rooms.</p>
+
+        <h3>4. Infrastructure Subprocessors</h3>
+        <p>We do not sell your data. We process workspace data only through essential infrastructure providers (such as Firebase/Google Cloud, Daily.co for embedded video rooms, Resend for transactional emails, and OpenRouter for workspace AI) solely to deliver the Service.</p>
+
+        <h3>5. Your Rights</h3>
+        <p>You may access, update, or request deletion of your organization's data at any time by contacting <a href="mailto:sales.workcosmo.in@gmail.com" style="color: var(--primary);">sales.workcosmo.in@gmail.com</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-lockup" style="margin-bottom: 0.85rem;">
+            <img src="https://workcosmo.in/src/images/wc_logo.png" alt="Work Cosmo Logo" />
+            <span class="brand-wordmark">Work Cosmo<span>.</span></span>
+          </a>
+          <p style="font-size: 0.9rem; max-width: 32ch;">The unified recruiting, embedded interviewing, and AI operating system—custom built as you go.</p>
         </div>
-    </header>
-
-    <section style="padding-top: 180px; padding-bottom: 80px;">
-        <div class="container">
-            <h1 class="text-gradient reveal active" style="margin-bottom: 3rem;">Privacy Policy</h1>
-            <div class="reveal active" style="max-width: 900px; color: var(--text-secondary); line-height: 1.8;">
-                <p style="margin-bottom: 2rem;">Last Updated: May 11, 2026</p>
-                
-                <h3 style="color: var(--text-primary); margin-bottom: 1rem;">1. Information We Collect</h3>
-                <p style="margin-bottom: 1.5rem;">We collect information that you provide directly to us, such as when you create an account, subscribe to a plan, or contact support. This may include your name, email address, company details, and payment information.</p>
-                <p style="margin-bottom: 2rem;">We also collect candidate data that you upload to the platform to facilitate your recruitment process. This data remains your property and is treated with the highest level of security.</p>
-
-                <h3 style="color: var(--text-primary); margin-bottom: 1rem;">2. How We Use Information</h3>
-                <p style="margin-bottom: 1.5rem;">We use the information we collect to:</p>
-                <ul style="margin-bottom: 2rem; padding-left: 1.5rem;">
-                    <li>Provide, maintain, and improve the Service.</li>
-                    <li>Process transactions and send related information.</li>
-                    <li>Send technical notices, updates, and support messages.</li>
-                    <li>Respond to your comments and questions.</li>
-                </ul>
-
-                <h3 style="color: var(--text-primary); margin-bottom: 1rem;">3. Data Security</h3>
-                <p style="margin-bottom: 2rem;">We implement industry-standard security measures to protect your data from unauthorized access, disclosure, or destruction. However, no method of transmission over the internet is 100% secure.</p>
-
-                <h3 style="color: var(--text-primary); margin-bottom: 1rem;">4. Data Sharing</h3>
-                <p style="margin-bottom: 2rem;">We do not sell your personal data. We only share information with third-party service providers (like Razorpay for payments) as necessary to provide the Service.</p>
-
-                <h3 style="color: var(--text-primary); margin-bottom: 1rem;">5. Your Rights</h3>
-                <p style="margin-bottom: 2rem;">You have the right to access, update, or delete your personal information at any time through your account settings or by contacting us.</p>
-            </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <span class="footer-col-title">Platform</span>
+            <a href="index.html#suite">Ecosystem</a>
+            <a href="index.html#workflow">Workflow</a>
+            <a href="index.html#custom-plans">Custom Plans</a>
+          </div>
+          <div class="footer-col">
+            <span class="footer-col-title">Company</span>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="https://space.workcosmo.in">Enter Space</a>
+          </div>
+          <div class="footer-col">
+            <span class="footer-col-title">Legal</span>
+            <a href="terms.html">Terms</a>
+            <a href="privacy.html">Privacy</a>
+          </div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer style="padding: 80px 0; border-top: 1px solid var(--border);">
-        <div class="container">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
-                <div>
-                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-                        <img src="https://workcosmo.in/src/images/wc_logo.png" alt="Work Cosmo Logo" style="width: 24px; height: 24px; border-radius: 6px; object-fit: contain;">
-                        <span style="font-family: var(--font-heading); font-weight: 800; font-size: 1rem; letter-spacing: -1px; color: var(--text-primary);">Work Cosmo<span style="color: var(--primary);">.</span></span>
-                    </div>
-                    <p style="font-size: 0.85rem;">The future of recruitment, unified.</p>
-                </div>
-                <div style="display: flex; gap: 3rem; flex-wrap: wrap;">
-                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                        <span style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-primary);">Product</span>
-                        <a href="index.html#suite" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none;">Features</a>
-                        <a href="index.html#pricing" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none;">Pricing</a>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                        <span style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-primary);">Company</span>
-                        <a href="about.html" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none;">About</a>
-                        <a href="contact.html" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none;">Contact</a>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                        <span style="font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-primary);">Legal</span>
-                        <a href="terms.html" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none;">Terms</a>
-                        <a href="privacy.html" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none;">Privacy</a>
-                    </div>
-                </div>
-            </div>
-            <div style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-                <p style="font-size: 0.8rem; color: var(--text-muted);">&copy; 2026 Work Cosmo Suite. Build for growth.</p>
-                <div style="display: flex; gap: 1.5rem;">
-                    <a href="https://www.instagram.com/workcosmo/" target="_blank" style="color: var(--text-muted); font-size: 1rem;"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.linkedin.com/company/workcosmo/" target="_blank" style="color: var(--text-muted); font-size: 1rem;"><i class="fab fa-linkedin"></i></a>
-                </div>
-            </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="font-size: 0.82rem; color: var(--text-muted);">&copy; 2026 Work Cosmo Suite. Built for growth.</p>
+        <div style="display: flex; gap: 1.25rem;">
+          <a href="https://www.instagram.com/workcosmo/" target="_blank" style="color: var(--text-muted); font-size: 1.05rem;" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/company/workcosmo/" target="_blank" style="color: var(--text-muted); font-size: 1.05rem;" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
         </div>
-    </footer>
+      </div>
+    </div>
+  </footer>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 
 </html>

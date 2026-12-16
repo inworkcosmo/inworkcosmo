@@ -1,4 +1,4 @@
-// Initialize Firebase
+// Initialize Firebase for Contact Form Lead Capture
 const firebaseConfig = {
   apiKey: "AIzaSyA5EVkg2K1YoP65Ej3HBGgfHDBOOwnKbSs",
   authDomain: "inworkcosmo.firebaseapp.com",
@@ -9,418 +9,246 @@ const firebaseConfig = {
   measurementId: "G-TJH9MJCZHC"
 };
 
-// Initialize Firebase
-if (typeof firebase !== 'undefined' && !firebase.apps.length) {
-    firebase.initializeApp(firebaseConfig);
+if (typeof firebase !== "undefined" && !firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
 }
-const db = typeof firebase !== 'undefined' ? firebase.firestore() : null;
+const db = typeof firebase !== "undefined" ? firebase.firestore() : null;
 
-// Global State for current subscription purchase
-let activePlanId = '';
-let activePlanName = '';
-
-document.addEventListener('DOMContentLoaded', () => {
-    // Modal Close Button Logic
-    const modal = document.getElementById('subscription-modal');
-    const form = document.getElementById('subscription-form');
-    const closeBtn = document.getElementById('close-modal-btn');
-
-    if (closeBtn && modal) {
-        closeBtn.addEventListener('click', () => {
-            modal.classList.remove('active');
-        });
-    }
-
-    if (form && modal) {
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            modal.classList.remove('active');
-            
-            const name = document.getElementById('user-name').value;
-            const email = document.getElementById('user-email').value;
-            const company = document.getElementById('user-company').value;
-            const mobile = document.getElementById('user-mobile').value;
-
-            await processSubscription({
-                name,
-                email,
-                company,
-                mobile,
-                planId: activePlanId,
-                planName: activePlanName
-            });
-        });
-    }
-
-    // Reveal Animations on Scroll
-    const reveals = document.querySelectorAll('.reveal');
-
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-            }
-        });
-    }, {
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px'
-    });
-
-    reveals.forEach(el => revealObserver.observe(el));
-
-    // Smooth Scroll for Navigation
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-
-            const target = document.querySelector(targetId);
-            if (target) {
-                const headerOffset = 100;
-                const elementPosition = target.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
-    // Sticky Header Scroll Effect
-    const header = document.querySelector('.nav-bar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            header.style.height = '70px';
-            header.style.boxShadow = '0 10px 30px rgba(0,0,0,0.05)';
-        } else {
-            header.style.height = '80px';
-            header.style.boxShadow = 'none';
-        }
-    });
-});
-
-// Tab Content Data
+// Suite Tab Data
 const suiteData = {
-    hire: {
-        title: "Workcosmo Hire",
-        desc: "Full-fledged recruitment ATS with embedded Daily.co video interviews, automated Resend .ics invites, mandatory 1–10 HOD scorecards, offer engine, and secure token profile sharing.",
-        features: [
-            "Embedded Daily.co Interviews & Auto .ics Invites",
-            "Mandatory 1–10 HOD Scorecard & HR Progression Lock",
-            "Built-in Offer Engine & Token-Gated Profile Share"
-        ],
-        img: "/src/images/app_recruit.png"
-    },
-    space: {
-        title: "Workcosmo Space",
-        desc: "Unified company identity, team chat, and the dedicated Manager / HOD Interview Portal where interviewers unlock embedded calls with Email + Passkey.",
-        features: [
-            "Single Sign-On Across Workcosmo Apps",
-            "Manager & HOD Email + Passkey Interview Room",
-            "Real-time Team Channels & Support Desk"
-        ],
-        img: "/src/images/app_share.png"
-    },
-    ai: {
-        title: "Workcosmo AI",
-        desc: "AI-powered resume parsing and interview question generation built directly into your recruiting workflow.",
-        features: [
-            "Instant PDF & DOCX Resume Parsing",
-            "Role-Specific AI Interview Questions",
-            "Metered via Transparent Usage Checkpoints"
-        ],
-        img: "/src/images/app_candidate.png"
-    }
+  hire: {
+    title: "Workcosmo Hire",
+    desc: "Full-fledged recruiting command center with embedded Daily.co video interviews, automated Resend .ics invites, mandatory 1–10 HOD scorecards, and built-in offer management.",
+    features: [
+      "Embedded Daily.co Video Rooms Inside Hire",
+      "Mandatory 1–10 HOD Scorecard & HR Progression Lock",
+      "Built-in Offer Engine & Token-Gated Profile Share"
+    ],
+    img: "/src/images/app_recruit.png"
+  },
+  space: {
+    title: "Workcosmo Space",
+    desc: "Your company's single identity hub—combining Single Sign-On, real-time team channels, and the dedicated Manager / HOD Email + Passkey Interview Portal.",
+    features: [
+      "One-Click SSO Across All Workcosmo Apps",
+      "Manager & HOD Email + Passkey Interview Room",
+      "Live Team Channels & Integrated Support Desk"
+    ],
+    img: "/src/images/app_share.png"
+  },
+  ai: {
+    title: "Workcosmo AI",
+    desc: "OpenRouter-powered workspace intelligence that reads real company context, parses resumes, generates interview questions, and executes HR actions with confirmation.",
+    features: [
+      "Instant PDF & DOCX Resume Parsing",
+      "Slash Commands (/open-jobs, /pending-hod, /schedule)",
+      "Respects HOD Progression Locks Automatically"
+    ],
+    img: "/src/images/app_candidate.png"
+  }
 };
 
-function switchTab(tabKey) {
-    const data = suiteData[tabKey];
-    if (!data) return;
+window.switchTab = function switchTab(tabKey) {
+  const data = suiteData[tabKey];
+  if (!data) return;
 
-    // Update Buttons
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('active');
-        if (btn.getAttribute('onclick').includes(tabKey)) {
-            btn.classList.add('active');
-        }
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    const isMatch = (btn.getAttribute("onclick") || "").includes(`'${tabKey}'`);
+    btn.classList.toggle("active", isMatch);
+  });
+
+  const stage = document.getElementById("tab-content");
+  if (!stage) return;
+  stage.style.opacity = "0";
+  stage.style.transform = "translateY(8px)";
+
+  setTimeout(() => {
+    const titleEl = document.getElementById("tab-title");
+    const descEl = document.getElementById("tab-desc");
+    const imgEl = document.getElementById("tab-img");
+    const listEl = document.getElementById("tab-features");
+
+    if (titleEl) titleEl.textContent = data.title;
+    if (descEl) descEl.textContent = data.desc;
+    if (imgEl) imgEl.src = data.img;
+    if (listEl) {
+      listEl.innerHTML = data.features
+        .map((f) => `<li><i class="fas fa-check-circle"></i> ${f}</li>`)
+        .join("");
+    }
+
+    stage.style.opacity = "1";
+    stage.style.transform = "translateY(0)";
+  }, 180);
+};
+
+// Custom-Built As You Go Configurator (Zero Disclosed Pricing)
+const selectedCapabilities = new Set([
+  "Workcosmo Hire ATS",
+  "Workcosmo Space SSO",
+  "Embedded Daily.co Interviews & HOD Passkeys"
+]);
+
+function renderConfiguratorSummary() {
+  const listEl = document.getElementById("config-selected-list");
+  const ctaEl = document.getElementById("config-cta-btn");
+  const scaleEl = document.getElementById("config-team-scale");
+  if (!listEl || !ctaEl) return;
+
+  const items = Array.from(selectedCapabilities);
+  listEl.innerHTML = items.length
+    ? items.map((item) => `<li><i class="fas fa-check"></i> ${item}</li>`).join("")
+    : "<li><i class=\"fas fa-sliders\"></i> Select at least one capability</li>";
+
+  const scale = scaleEl ? scaleEl.value : "Growing Team (10–50)";
+  const summaryText = `Custom-Built Plan Request — Scale: ${scale} | Capabilities: ${items.join(", ") || "Custom Consultation"}`;
+  ctaEl.href = `contact.html?plan=custom&summary=${encodeURIComponent(summaryText)}`;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Floating Navbar scroll state & mobile drawer
+  const navBar = document.querySelector(".nav-bar");
+  const mobileBtn = document.getElementById("nav-mobile-btn");
+  if (navBar) {
+    window.addEventListener("scroll", () => {
+      navBar.classList.toggle("scrolled", window.scrollY > 24);
     });
+    mobileBtn?.addEventListener("click", () => {
+      navBar.classList.toggle("menu-open");
+    });
+  }
 
-    // Animate Content Out
-    const content = document.getElementById('tab-content');
-    content.style.opacity = '0';
-    content.style.transform = 'translateY(10px)';
+  // Smooth scroll for same-page anchors
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const targetId = anchor.getAttribute("href");
+      if (!targetId || targetId === "#") return;
+      const target = document.querySelector(targetId);
+      if (!target) return;
+      e.preventDefault();
+      navBar?.classList.remove("menu-open");
+      const top = target.getBoundingClientRect().top + window.pageYOffset - 96;
+      window.scrollTo({ top, behavior: "smooth" });
+    });
+  });
 
-    setTimeout(() => {
-        // Update Text & List
-        document.getElementById('tab-title').innerText = data.title;
-        document.getElementById('tab-desc').innerText = data.desc;
-        document.getElementById('tab-img').src = data.img;
+  // Scroll animations: GSAP ScrollTrigger when present, IntersectionObserver fallback
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reveals = document.querySelectorAll(".reveal");
 
-        const featuresList = document.getElementById('tab-features');
-        featuresList.innerHTML = data.features.map(f => `
-            <li style="display: flex; align-items: center; gap: 1rem; font-weight: 600; font-size: 0.95rem;">
-                <i class="fas fa-check-circle" style="color: var(--primary);"></i> ${f}
-            </li>
-        `).join('');
-
-        // Animate Content In
-        content.style.opacity = '1';
-        content.style.transform = 'translateY(0)';
-    }, 250);
-}
-
-async function payNow(planName, amount) {
-    try {
-        // STEP 1: Create Order on the Backend
-        const orderResponse = await fetch('/api/create-order', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                amount: amount * 100, // paise
-                currency: 'INR',
-                receipt: `receipt_${planName.toLowerCase()}_${Date.now()}`
-            })
-        });
-
-        const contentType = orderResponse.headers.get("content-type");
-        if (!contentType || !contentType.includes("application/json")) {
-            const text = await orderResponse.text();
-            console.error('Non-JSON response received:', text);
-            throw new Error(`Server returned non-JSON response (${orderResponse.status}). Please check Vercel logs.`);
+  if (prefersReduced) {
+    reveals.forEach((el) => el.classList.add("active"));
+  } else if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    reveals.forEach((el, idx) => {
+      window.gsap.fromTo(
+        el,
+        { opacity: 0, y: 22 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          delay: (idx % 3) * 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true
+          }
         }
-
-        const orderData = await orderResponse.json();
-
-        if (!orderResponse.ok) {
-            throw new Error(orderData.error || 'Failed to create order');
-        }
-
-        // STEP 2: Open Razorpay Checkout Modal
-        const options = {
-            "key": "rzp_live_SqYugAybXREdik", // Live Public Key ID
-            "amount": orderData.amount,
-            "currency": orderData.currency,
-            "name": "Work Cosmo",
-            "description": `Subscription for ${planName} Plan`,
-            "image": "./src/images/favicon.png",
-            "order_id": orderData.order_id,
-            "handler": async function (response) {
-                // STEP 3: Verify Payment Signature on the Backend
-                const verifyResponse = await fetch('/api/verify-payment', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        razorpay_order_id: response.razorpay_order_id,
-                        razorpay_payment_id: response.razorpay_payment_id,
-                        razorpay_signature: response.razorpay_signature
-                    })
-                });
-
-                const verifyData = await verifyResponse.json();
-
-                if (verifyData.success) {
-                    // Redirect to Success Page
-                    window.location.href = `success.html?order_id=${response.razorpay_order_id}`;
-                } else {
-                    alert('Payment verification failed: ' + verifyData.message);
-                }
-            },
-            "prefill": {
-                "name": "",
-                "email": "",
-                "contact": ""
-            },
-            "theme": {
-                "color": "#0f172a"
-            },
-            "modal": {
-                "ondismiss": function () {
-                    console.log('Checkout modal closed by user');
-                }
-            }
-        };
-
-        const rzp1 = new Razorpay(options);
-        rzp1.on('payment.failed', function (response) {
-            alert(`Payment Failed: ${response.error.description}`);
+      );
+    });
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+          }
         });
-        rzp1.open();
+      },
+      { threshold: 0.12 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+  }
 
-    } catch (error) {
-        console.error('Checkout Error:', error);
-        alert('An error occurred during checkout: ' + error.message);
+  // Interactive Workflow Stepper
+  const workflowSteps = document.querySelectorAll(".workflow-step");
+  workflowSteps.forEach((step) => {
+    step.addEventListener("click", () => {
+      workflowSteps.forEach((s) => s.classList.remove("active"));
+      step.classList.add("active");
+    });
+  });
+
+  // Custom Plan Configurator chips
+  document.querySelectorAll(".module-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const label = chip.getAttribute("data-capability");
+      if (!label) return;
+      chip.classList.toggle("selected");
+      if (chip.classList.contains("selected")) {
+        selectedCapabilities.add(label);
+      } else {
+        selectedCapabilities.delete(label);
+      }
+      renderConfiguratorSummary();
+    });
+  });
+  document.getElementById("config-team-scale")?.addEventListener("change", renderConfiguratorSummary);
+  renderConfiguratorSummary();
+
+  // Contact Form Pre-fill & Firestore Submission
+  const contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    const params = new URLSearchParams(window.location.search);
+    const summary = params.get("summary");
+    const msgField = contactForm.querySelector('textarea[name="message"]');
+    if (summary && msgField && !msgField.value) {
+      msgField.value = summary;
     }
-}
 
-function subscribeNow(planId, planName) {
-    activePlanId = planId;
-    activePlanName = planName;
-    const modal = document.getElementById('subscription-modal');
-    if (modal) {
-        document.getElementById('subscription-form').reset();
-        modal.classList.add('active');
-    }
-}
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const banner = document.getElementById("contact-form-banner");
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending Request...";
+      if (banner) {
+        banner.className = "form-banner";
+        banner.textContent = "";
+      }
 
-async function processSubscription(userDetails) {
-    try {
-        const { name, email, company, mobile, planId, planName } = userDetails;
-        const planSlug = planId === 'plan_SoAKfnYYCTZHDo' ? 'professional' : planId === 'plan_SouJvWzj8xFSgg' ? 'enterprise' : 'starter';
-        const planFeatures = ['recruitModule', 'careerPortal', 'shareProfile', 'qrBridgeLogin', 'advancedAnalytics'];
+      const formData = new FormData(contactForm);
+      const messageData = {
+        name: formData.get("name"),
+        email: formData.get("email"),
+        company_size: formData.get("company_size"),
+        message: formData.get("message"),
+        timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
 
-        // Calculate start_at exactly 14 days from now for a 14-days trial
-        const now = new Date();
-        const trialEndDate = new Date(now.getTime() + (14 * 24 * 60 * 60 * 1000));
-        const startAt = Math.floor(trialEndDate.getTime() / 1000); // Unix timestamp in seconds
-
-        // STEP 1: Create Subscription on the Backend (monthly after the trial)
-        const subResponse = await fetch('/api/create-subscription', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                plan_id: planId,
-                total_count: 12,
-                start_at: startAt,
-                notes: {
-                    plan_name: planName,
-                    customer_name: name,
-                    customer_company: company,
-                    customer_mobile: mobile
-                }
-            })
-        });
-
-        const contentType = subResponse.headers.get("content-type");
-        if (!contentType || !contentType.includes("application/json")) {
-            const text = await subResponse.text();
-            console.error('Non-JSON response received:', text);
-            throw new Error(`Server returned non-JSON response (${subResponse.status}). If you are developing locally, make sure to run using 'vercel dev' instead of Live Server.`);
+      try {
+        if (!db) throw new Error("Database not initialized");
+        await db.collection("contact_messages").add(messageData);
+        contactForm.reset();
+        if (banner) {
+          banner.className = "form-banner success";
+          banner.textContent = "Request received! Our onboarding team will design your custom Workcosmo workspace and reach out shortly.";
         }
-
-        const subData = await subResponse.json();
-
-        if (!subResponse.ok) {
-            throw new Error(subData.error || 'Failed to create subscription');
+      } catch (error) {
+        console.error("Contact Form Error:", error);
+        if (banner) {
+          banner.className = "form-banner error";
+          banner.textContent = "Could not submit right now. Please email sales.workcosmo.in@gmail.com.";
         }
-
-        // STEP 2: Open Razorpay Checkout Modal for Subscription
-        const options = {
-            "key": "rzp_live_SqYugAybXREdik",
-            "subscription_id": subData.subscription_id,
-            "description": `${planName} Plan - 14-day trial, then monthly billing`,
-            "handler": async function (response) {
-                try {
-                    if (db) {
-                        // Save details with subscription_id in Firestore
-                        await db.collection("subscriptions").doc(response.razorpay_subscription_id).set({
-                            subscription_id: response.razorpay_subscription_id,
-                            name: name,
-                            email: email,
-                            company: company,
-                            mobile: mobile,
-                            plan_id: planId,
-                            plan_name: planName,
-                            plan: planSlug,
-                            features: planFeatures,
-                            created_at: firebase.firestore.FieldValue.serverTimestamp(),
-                            status: "active",
-                            trialEndsAt: trialEndDate.toISOString()
-                        });
-                    } else {
-                        console.warn("Firebase not initialized or available.");
-                    }
-
-                    // Auto-Provision Workspace
-                    try {
-                        const provisionResponse = await fetch('/api/provision', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                subscriptionId: response.razorpay_subscription_id,
-                                name: name,
-                                email: email,
-                                company: company,
-                                mobile: mobile,
-                                planId: planId,
-                                planName: planName
-                            })
-                        });
-                        const provisionData = await provisionResponse.json();
-                        if (provisionData.success) {
-                            alert(`🎉 Workspace Provisioned Successfully!\n\nSubdomain: ${provisionData.subdomain}.workcosmo.in/app\nEmail: ${provisionData.email}\nTemp Password: ${provisionData.tempPassword}\n\nPlease save these credentials!`);
-                        }
-                    } catch (provErr) {
-                        console.error('Auto-Provisioning Error:', provErr);
-                    }
-
-                    // Redirect to Success Page
-                    window.location.href = `success.html?subscription_id=${response.razorpay_subscription_id}`;
-                } catch (dbError) {
-                    console.error("Payment Process/Firestore Save Error: ", dbError);
-                    alert("Payment succeeded but details couldn't be saved. Please contact support with Subscription ID: " + response.razorpay_subscription_id);
-                    window.location.href = `success.html?subscription_id=${response.razorpay_subscription_id}`;
-                }
-            },
-            "prefill": {
-                "name": name,
-                "email": email,
-                "contact": mobile
-            },
-            "theme": {
-                "color": "#0f172a"
-            }
-        };
-
-        const rzp1 = new Razorpay(options);
-        rzp1.open();
-
-    } catch (error) {
-        console.error('Subscription Error:', error);
-        alert('An error occurred: ' + error.message);
-    }
-}
-
-// Contact Form Submission to Firestore
-document.addEventListener('DOMContentLoaded', () => {
-    const contactForm = document.getElementById('contact-form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const submitBtn = contactForm.querySelector('button[type="submit"]');
-            const originalText = submitBtn.innerText;
-            submitBtn.disabled = true;
-            submitBtn.innerText = 'Submitting...';
-
-            const formData = new FormData(contactForm);
-            const messageData = {
-                name: formData.get('name'),
-                email: formData.get('email'),
-                company_size: formData.get('company_size'),
-                message: formData.get('message'),
-                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
-                createdAt: firebase.firestore.FieldValue.serverTimestamp()
-            };
-
-            try {
-                if (db) {
-                    await db.collection('contact_messages').add(messageData);
-                    alert('Thank you for contacting us! We have received your message and will get back to you shortly.');
-                    contactForm.reset();
-                } else {
-                    throw new Error('Database not initialized');
-                }
-            } catch (error) {
-                console.error('Error saving message:', error);
-                alert('Oops! Something went wrong while sending your message. Please try again later or contact us directly.');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerText = originalText;
-            }
-        });
-    }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+  }
 });
-
-
